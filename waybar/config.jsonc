@@ -100,7 +100,8 @@
 		"format-muted": " {format_source}",
 		"format-icons": {
 			"default": ["", ""]
-		}
+		},
+		"on-click": "pavucontrol"
 	},
 	"network": {
 		"format": "{ifname}",
