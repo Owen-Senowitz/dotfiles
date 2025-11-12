@@ -1,0 +1,11 @@
+# Ignore everything by default
+*
+
+# But allow manually adding files with git add -f
+!.gitignore
+
+!hypr/
+!hypr/*
+
+!waybar/
+!waybar/*

@@ -1,0 +1,138 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono", "Font Awesome 6 Free", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: rgba(26, 27, 38, 0.9);
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    color: #ffffff;
+    border-bottom: 3px solid transparent;
+}
+
+#workspaces button:hover {
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: inherit;
+}
+
+#workspaces button.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-bottom: 3px solid #33ccff;
+}
+
+#workspaces button.urgent {
+    background-color: #eb4d4b;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#tray,
+#window {
+    padding: 0 10px;
+    margin: 0 2px;
+}
+
+#window {
+    color: #64727d;
+    font-weight: bold;
+}
+
+#clock {
+    background-color: rgba(51, 204, 255, 0.15);
+    color: #33ccff;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+#battery {
+    background-color: rgba(0, 255, 153, 0.15);
+    color: #00ff99;
+    border-radius: 8px;
+}
+
+#battery.charging {
+    color: #26a65b;
+}
+
+#battery.warning:not(.charging) {
+    background-color: rgba(255, 153, 0, 0.3);
+    color: #ff9900;
+}
+
+#battery.critical:not(.charging) {
+    background-color: rgba(255, 0, 0, 0.3);
+    color: #ff0000;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+@keyframes blink {
+    to {
+        background-color: rgba(255, 0, 0, 0.5);
+    }
+}
+
+#cpu {
+    background-color: rgba(102, 255, 178, 0.15);
+    color: #66ffb2;
+    border-radius: 8px;
+}
+
+#memory {
+    background-color: rgba(153, 102, 255, 0.15);
+    color: #9966ff;
+    border-radius: 8px;
+}
+
+#network {
+    background-color: rgba(255, 178, 102, 0.15);
+    color: #ffb266;
+    border-radius: 8px;
+}
+
+#network.disconnected {
+    background-color: rgba(255, 0, 0, 0.3);
+    color: #ff0000;
+}
+
+#pulseaudio {
+    background-color: rgba(255, 102, 178, 0.15);
+    color: #ff66b2;
+    border-radius: 8px;
+}
+
+#pulseaudio.muted {
+    background-color: rgba(90, 90, 90, 0.3);
+    color: #999999;
+}
+
+#tray {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
