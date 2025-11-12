@@ -56,7 +56,7 @@
 		"format": "{temperatureC}°C {icon}",
 		"tooltip": true,
 		"tooltip-format": "Current temperature: {temperatureC}°C\nCritical if > 80°C",
-		"format-icons": [""]
+		"format-icons": [""]
 	},
 	/* === Modules Center === */
 	"hyprland/workspaces": {
