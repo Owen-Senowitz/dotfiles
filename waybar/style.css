@@ -24,7 +24,15 @@ window#waybar.hidden {
 #idle_inhibitor,
 #pulseaudio,
 #pulseaudio-slider,
-#network
+#network,
+#language {
+  color: #161320;
+  margin-top: 6px;
+  margin-bottom: 6px;
+  padding-left: 10px;
+  padding-right: 10px;
+  transition: none;
+}
 
 /* Separation to the left */
 #custom-archicon,
@@ -150,6 +158,11 @@ window#waybar.hidden {
 #network {
   background: #CBA6F7;
   padding-right: 13px;
+}
+
+#language {
+  background: #A6E3A1;
+  padding-right: 15px;
 }
 
 /* === Optional animation === */
