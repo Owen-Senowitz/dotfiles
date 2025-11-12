@@ -30,7 +30,7 @@
 		"tooltip": false
 	},
 	"clock": {
-		"timezone": "America/Mexico_City",
+		"timezone": "America/New_York",
 		"format": "{:%I:%M  %d, %m}",
 		"tooltip-format": "{calendar}",
 		"calendar": {
