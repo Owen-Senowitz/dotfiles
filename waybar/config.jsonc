@@ -12,7 +12,6 @@
 		"clock",
 		"cpu",
 		"memory",
-		"custom/gpu",
 		"disk",
 		"temperature"
 	],
@@ -47,14 +46,6 @@
 		"format": "{}% 󰍛",
 		"tooltip": true,
 		"tooltip-format": "RAM in use: {used} / {total} ({percentage}%)"
-	},
-	"custom/gpu": {
-		"exec": "echo '0'",
-		"format": "{}% 󰢮",
-		"return-type": "",
-		"interval": 2,
-		"tooltip": true,
-		"tooltip-format": "GPU Usage: {}% (monitoring not yet available on Asahi)"
 	},
 	"disk": {
 		"format": "{percentage_free}% ",

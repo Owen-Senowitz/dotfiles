@@ -19,7 +19,6 @@ window#waybar.hidden {
 #clock,
 #cpu,
 #memory,
-#custom-gpu,
 #disk,
 #temperature,
 #idle_inhibitor,
@@ -73,10 +72,6 @@ window#waybar.hidden {
 
 #memory {
   background: #DDB6F2;
-}
-
-#custom-gpu {
-  background: #89DCEB;
 }
 
 #disk {
