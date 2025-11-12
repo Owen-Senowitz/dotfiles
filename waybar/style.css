@@ -25,6 +25,7 @@ window#waybar.hidden {
 #pulseaudio,
 #pulseaudio-slider,
 #battery,
+#bluetooth,
 #network,
 #language {
   color: #161320;
@@ -172,6 +173,11 @@ window#waybar.hidden {
   background: #F38BA8;
   color: #1A1826;
   animation: blink 1s linear infinite;
+}
+
+#bluetooth {
+  background: #96CDFB;
+  padding-right: 13px;
 }
 
 #network {
