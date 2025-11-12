@@ -1,138 +1,161 @@
+/* -- Global rules -- */
 * {
-    border: none;
-    border-radius: 0;
-    font-family: "JetBrains Mono", "Font Awesome 6 Free", sans-serif;
-    font-size: 13px;
-    min-height: 0;
+  border: none;
+  font-family: "JetbrainsMono Nerd Font";
+  font-size: 15px;
+  min-height: 10px;
 }
 
 window#waybar {
-    background-color: rgba(26, 27, 38, 0.9);
-    color: #ffffff;
-    transition-property: background-color;
-    transition-duration: 0.5s;
+  background: rgba(34, 36, 54, 0.6);
 }
 
 window#waybar.hidden {
-    opacity: 0.2;
+  opacity: 0.2;
 }
 
-#workspaces button {
-    padding: 0 8px;
-    background-color: transparent;
-    color: #ffffff;
-    border-bottom: 3px solid transparent;
-}
-
-#workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
-    box-shadow: inherit;
-}
-
-#workspaces button.active {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-bottom: 3px solid #33ccff;
-}
-
-#workspaces button.urgent {
-    background-color: #eb4d4b;
-}
-
+/* - Genera rules for visible modules -- */
+#custom-archicon,
 #clock,
-#battery,
 #cpu,
 #memory,
-#network,
+#disk,
+#temperature,
+#idle_inhibitor,
 #pulseaudio,
-#tray,
-#window {
-    padding: 0 10px;
-    margin: 0 2px;
+#pulseaudio-slider,
+#network
+
+/* Separation to the left */
+#custom-archicon,
+#cpu,
+#idle_inhibitor {
+  margin-left: 5px;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
 }
 
-#window {
-    color: #64727d;
-    font-weight: bold;
+/* Separation to the rigth */
+#clock,
+#temperature,
+#network {
+  margin-right: 5px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* -- Specific styles -- */
+
+/* Modules left */
+#custom-archicon {
+  font-size: 20px;
+  color: #89B4FA;
+  background: #161320;
+  padding-right: 17px;
 }
 
 #clock {
-    background-color: rgba(51, 204, 255, 0.15);
-    color: #33ccff;
-    font-weight: bold;
-    border-radius: 8px;
-}
-
-#battery {
-    background-color: rgba(0, 255, 153, 0.15);
-    color: #00ff99;
-    border-radius: 8px;
-}
-
-#battery.charging {
-    color: #26a65b;
-}
-
-#battery.warning:not(.charging) {
-    background-color: rgba(255, 153, 0, 0.3);
-    color: #ff9900;
-}
-
-#battery.critical:not(.charging) {
-    background-color: rgba(255, 0, 0, 0.3);
-    color: #ff0000;
-    animation: blink 0.5s linear infinite alternate;
-}
-
-@keyframes blink {
-    to {
-        background-color: rgba(255, 0, 0, 0.5);
-    }
+  background: #ABE9B3;
 }
 
 #cpu {
-    background-color: rgba(102, 255, 178, 0.15);
-    color: #66ffb2;
-    border-radius: 8px;
+  background: #96CDFB;
 }
 
 #memory {
-    background-color: rgba(153, 102, 255, 0.15);
-    color: #9966ff;
-    border-radius: 8px;
+  background: #DDB6F2;
 }
 
-#network {
-    background-color: rgba(255, 178, 102, 0.15);
-    color: #ffb266;
-    border-radius: 8px;
+#disk {
+  background: #F5C2E7;
 }
 
-#network.disconnected {
-    background-color: rgba(255, 0, 0, 0.3);
-    color: #ff0000;
+#temperature {
+  background: #F8BD96;
+}
+
+/* Modules center */
+#workspaces {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  margin: 6px 5px;
+  padding: 0px 6px;
+}
+
+#workspaces button {
+  color: #B5E8E0;
+  background: transparent;
+  padding: 4px 4px;
+  transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#workspaces button.occupied {
+  color: #A6E3A1;
+}
+
+#workspaces button.active {
+  color: #89B4FA;
+  text-shadow: 0 0 4px #ABE9B3;
+}
+
+#workspaces button:hover {
+  color: #89B4FA;
+}
+
+#workspaces button.active:hover {}
+
+/* Modules right */
+#taskbar {
+  background: transparent;
+  border-radius: 10px;
+  padding: 0px 5px;
+  margin: 6px 5px;
+}
+
+#taskbar button {
+  padding: 0px 5px;
+  margin: 0px 3px;
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+#taskbar button.active {
+  background: rgba(34, 36, 54, 0.5);
+}
+
+#taskbar button:hover {
+  background: rgba(34, 36, 54, 0.5);
+}
+
+#idle_inhibitor {
+  background: #B5E8E0;
+  padding-right: 15px;
 }
 
 #pulseaudio {
-    background-color: rgba(255, 102, 178, 0.15);
-    color: #ff66b2;
-    border-radius: 8px;
+  min-width: 55px;
+  color: #1A1826;
+  background: #F5E0DC;
 }
 
-#pulseaudio.muted {
-    background-color: rgba(90, 90, 90, 0.3);
-    color: #999999;
+#pulseaudio-slider {
+  color: #1A1826;
+  background: #E8A2AF;
+  min-width: 50px;
 }
 
-#tray {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
+#pulseaudio-slider slider {}
+
+
+#network {
+  background: #CBA6F7;
+  padding-right: 13px;
 }
 
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+/* === Optional animation === */
+@keyframes blink {
+  to {
+    background-color: #BF616A;
+    color: #B5E8E0;
+  }
 }

@@ -1,105 +1,114 @@
 {
 	"layer": "top",
 	"position": "top",
-	"height": 30,
-	"spacing": 4,
-
-	"modules-left": ["hyprland/workspaces", "hyprland/window"],
-	"modules-center": ["clock"],
-	"modules-right": [
-		"pulseaudio",
-		"network",
+	"autohide": true,
+	"autohide-blocked": false,
+	"exclusive": true,
+	"passthrough": false,
+	"gtk-layer-shell": true,
+	/* === Modules Order === */
+	"modules-left": [
+		"custom/archicon",
+		"clock",
 		"cpu",
 		"memory",
-		"battery",
-		"tray"
+		"disk",
+		"temperature"
 	],
-
-	"hyprland/workspaces": {
-		"format": "{id}",
-		"on-click": "activate",
-		"all-outputs": true,
-		"persistent-workspaces": {
-			"1": [],
-			"2": [],
-			"3": [],
-			"4": [],
-			"5": []
-		}
+	"modules-center": ["hyprland/workspaces"],
+	"modules-right": [
+		"wlr/taskbar",
+		"idle_inhibitor",
+		"pulseaudio/slider",
+		"pulseaudio",
+		"network"
+	],
+	/* === Modules Left === */
+	"custom/archicon": {
+		"format": "",
+		"on-click": "wofi --show drun",
+		"tooltip": false
 	},
-
-	"hyprland/window": {
-		"format": "{}",
-		"max-length": 50,
-		"separate-outputs": true
-	},
-
 	"clock": {
-		"format": "{:%I:%M %p}",
-		"format-alt": "{:%A, %B %d, %Y (%I:%M %p)}",
-		"tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"timezone": "America/Mexico_City",
+		"format": "{:%I:%M  %d, %m}",
+		"tooltip-format": "{calendar}",
 		"calendar": {
-			"mode": "year",
-			"mode-mon-col": 3,
-			"weeks-pos": "right",
-			"on-scroll": 1,
-			"format": {
-				"months": "<span color='#ffead3'><b>{}</b></span>",
-				"days": "<span color='#ecc6d9'><b>{}</b></span>",
-				"weeks": "<span color='#99ffdd'><b>W{}</b></span>",
-				"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-				"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
-			}
+			"mode": "month"
 		}
 	},
-
 	"cpu": {
-		"format": "  {usage}%",
-		"tooltip": true
+		"format": "{usage}% ",
+		"tooltip": true,
+		"tooltip-format": "CPU Usage: {usage}%\nCores: {cores}"
 	},
-
 	"memory": {
-		"format": "  {}%"
+		"format": "{}% 󰍛",
+		"tooltip": true,
+		"tooltip-format": "RAM in use: {used} / {total} ({percentage}%)"
 	},
-
-	"battery": {
-		"states": {
-			"warning": 30,
-			"critical": 15
-		},
-		"format": "{icon} {capacity}%",
-		"format-charging": " {capacity}%",
-		"format-plugged": " {capacity}%",
-		"format-alt": "{icon} {time}",
-		"format-icons": ["", "", "", "", ""]
+	"disk": {
+		"format": "{percentage_free}% ",
+		"tooltip": true,
+		"tooltip-format": "Free space: {free} / {total} ({percentage_free}%)"
 	},
-
-	"network": {
-		"format-wifi": "  {essid}",
-		"format-ethernet": "  {ipaddr}",
-		"format-linked": "  {ifname}",
-		"format-disconnected": "⚠  Disconnected",
-		"tooltip-format": "{ifname}: {ipaddr}/{cidr}",
-		"on-click": "nm-connection-editor"
+	"temperature": {
+		"format": "{temperatureC}°C {icon}",
+		"tooltip": true,
+		"tooltip-format": "Current temperature: {temperatureC}°C\nCritical if > 80°C",
+		"format-icons": [""]
 	},
-
-	"pulseaudio": {
-		"format": "{icon} {volume}%",
-		"format-muted": " Muted",
+	/* === Modules Center === */
+	"hyprland/workspaces": {
+		"format": "{icon}",
 		"format-icons": {
-			"headphone": "",
-			"hands-free": "",
-			"headset": "",
-			"phone": "",
-			"portable": "",
-			"car": "",
-			"default": ["", "", ""]
+			"default": "",
+			"active": ""
 		},
-		"on-click": "pavucontrol"
+		"persistent-workspaces": {
+			"*": 2
+		},
+		"disable-scroll": true,
+		"all-outputs": true,
+		"show-special": true
 	},
-
-	"tray": {
-		"icon-size": 16,
-		"spacing": 10
+	/* === Modules Right === */
+	"wlr/taskbar": {
+		"format": "{icon}",
+		"all-outputs": true,
+		"active-first": true,
+		"tooltip-format": "{name}",
+		"on-click": "activate",
+		"on-click-middle": "close",
+		"ignore-list": ["rofi"]
+	},
+	"idle_inhibitor": {
+		"format": "{icon}",
+		"format-icons": {
+			"activated": "",
+			"deactivated": ""
+		}
+	},
+	"pulseaudio/slider": {
+		"format": "{volume}%",
+		"format-muted": " MUTE",
+		"step": 5,
+		"tooltip": false
+	},
+	"pulseaudio": {
+		"format": "{volume}% {icon}",
+		"format-muted": " {format_source}",
+		"format-icons": {
+			"default": ["", ""]
+		}
+	},
+	"network": {
+		"format": "{ifname}",
+		"format-ethernet": "{ifname} 󰈀",
+		"format-disconnected": " ",
+		"tooltip-format": " {ifname} via {gwaddr}",
+		"tooltip-format-ethernet": " {ifname} {ipaddr}/{cidr}",
+		"tooltip-format-disconnected": "Disconnected",
+		"max-length": 50
 	}
 }
