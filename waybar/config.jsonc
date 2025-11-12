@@ -120,10 +120,11 @@
 	"network": {
 		"format": "{ifname}",
 		"format-ethernet": "{ifname} 󰈀",
-		"format-disconnected": " ",
-		"tooltip-format": " {ifname} via {gwaddr}",
-		"tooltip-format-ethernet": " {ifname} {ipaddr}/{cidr}",
+		"format-disconnected": " ",
+		"tooltip-format": " {ifname} via {gwaddr}",
+		"tooltip-format-ethernet": " {ifname} {ipaddr}/{cidr}",
 		"tooltip-format-disconnected": "Disconnected",
-		"max-length": 50
+		"max-length": 50,
+		"on-click": "nm-connection-editor"
 	}
 }
