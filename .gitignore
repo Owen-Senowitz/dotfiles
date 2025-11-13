@@ -9,3 +9,6 @@
 
 !waybar/
 !waybar/*
+
+!kitty/
+!kitty/*
