@@ -1,4 +1,5 @@
 /* -- Global rules -- */
+/* One Dark Pro Darker Theme */
 * {
   border: none;
   font-family: "JetbrainsMono Nerd Font";
@@ -7,7 +8,7 @@
 }
 
 window#waybar {
-  background: rgba(34, 36, 54, 0.6);
+  background: rgba(30, 34, 39, 0.95); /* #1e2227 with transparency */
 }
 
 window#waybar.hidden {
@@ -28,7 +29,7 @@ window#waybar.hidden {
 #bluetooth,
 #network,
 #language {
-  color: #161320;
+  color: #23272e; /* Editor background for contrast */
   margin-top: 6px;
   margin-bottom: 6px;
   padding-left: 10px;
@@ -59,57 +60,57 @@ window#waybar.hidden {
 /* Modules left */
 #custom-archicon {
   font-size: 20px;
-  color: #89B4FA;
-  background: #161320;
+  color: #61afef; /* Blue - Functions */
+  background: #23272e; /* Editor background */
   padding-right: 17px;
 }
 
 #clock {
-  background: #ABE9B3;
+  background: #98c379; /* Green - Strings */
 }
 
 #cpu {
-  background: #96CDFB;
+  background: #61afef; /* Blue - Functions */
 }
 
 #memory {
-  background: #DDB6F2;
+  background: #c678dd; /* Purple - Keywords */
 }
 
 #disk {
-  background: #F5C2E7;
+  background: #e5c07b; /* Yellow - Classes/Types */
 }
 
 #temperature {
-  background: #F8BD96;
+  background: #d19a66; /* Orange - Constants */
 }
 
 /* Modules center */
 #workspaces {
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(30, 34, 39, 0.8); /* #1e2227 with transparency */
   border-radius: 10px;
   margin: 6px 5px;
   padding: 0px 6px;
 }
 
 #workspaces button {
-  color: #B5E8E0;
+  color: #7f848e; /* Comment color */
   background: transparent;
   padding: 4px 4px;
   transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
 }
 
 #workspaces button.occupied {
-  color: #A6E3A1;
+  color: #abb2bf; /* Foreground text */
 }
 
 #workspaces button.active {
-  color: #89B4FA;
-  text-shadow: 0 0 4px #ABE9B3;
+  color: #61afef; /* Blue - Active */
+  text-shadow: 0 0 4px #61afef;
 }
 
 #workspaces button:hover {
-  color: #89B4FA;
+  color: #61afef; /* Blue */
 }
 
 #workspaces button.active:hover {}
@@ -130,70 +131,70 @@ window#waybar.hidden {
 }
 
 #taskbar button.active {
-  background: rgba(34, 36, 54, 0.5);
+  background: rgba(44, 49, 60, 0.8); /* #2c313c line highlight */
 }
 
 #taskbar button:hover {
-  background: rgba(34, 36, 54, 0.5);
+  background: rgba(50, 56, 66, 0.8); /* #323842 tab hover */
 }
 
 #idle_inhibitor {
-  background: #B5E8E0;
+  background: #56b6c2; /* Cyan - Operators */
   padding-right: 15px;
 }
 
 #pulseaudio {
   min-width: 55px;
-  color: #1A1826;
-  background: #F5E0DC;
+  color: #23272e;
+  background: #e5c07b; /* Yellow - Classes/Types */
 }
 
 #pulseaudio-slider {
-  color: #1A1826;
-  background: #E8A2AF;
+  color: #23272e;
+  background: #e06c75; /* Red - Variables */
   min-width: 50px;
 }
 
 #pulseaudio-slider slider {}
 
 #battery {
-  background: #FAE3B0;
+  background: #d19a66; /* Orange - Constants */
 }
 
 #battery.charging {
-  background: #A6E3A1;
+  background: #98c379; /* Green - Strings */
 }
 
 #battery.warning {
-  background: #F9E2AF;
-  color: #1A1826;
+  background: #e5c07b; /* Yellow */
+  color: #23272e;
 }
 
 #battery.critical {
-  background: #F38BA8;
-  color: #1A1826;
+  background: #e06c75; /* Red - Variables */
+  color: #23272e;
   animation: blink 1s linear infinite;
 }
 
 #bluetooth {
-  background: #96CDFB;
+  background: #61afef; /* Blue - Functions */
   padding-right: 13px;
 }
 
 #network {
-  background: #CBA6F7;
+  background: #c678dd; /* Purple - Keywords */
   padding-right: 13px;
 }
 
 #language {
-  background: #A6E3A1;
+  background: #98c379; /* Green - Strings */
   padding-right: 15px;
 }
 
 /* === Optional animation === */
 @keyframes blink {
   to {
-    background-color: #BF616A;
-    color: #B5E8E0;
+    background-color: #c24038; /* Error foreground */
+    color: #abb2bf; /* Foreground text */
   }
 }
