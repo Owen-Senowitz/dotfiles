@@ -1,0 +1,496 @@
+/* One Dark Pro Darker Theme for GTK4 Applications (including pavucontrol) */
+
+/* Base colors */
+@define-color window_bg_color #23272e;
+@define-color window_fg_color #abb2bf;
+@define-color view_bg_color #1e2227;
+@define-color view_fg_color #abb2bf;
+@define-color headerbar_bg_color #1e2227;
+@define-color headerbar_fg_color #abb2bf;
+@define-color headerbar_backdrop_color #181a1f;
+@define-color card_bg_color #1e2227;
+@define-color card_fg_color #abb2bf;
+@define-color dialog_bg_color #23272e;
+@define-color dialog_fg_color #abb2bf;
+@define-color popover_bg_color #1e2227;
+@define-color popover_fg_color #abb2bf;
+@define-color shade_color rgba(0, 0, 0, 0.36);
+@define-color scrollbar_outline_color rgba(0, 0, 0, 0.5);
+
+/* Accent colors */
+@define-color accent_bg_color #61afef;
+@define-color accent_fg_color #f8fafd;
+@define-color accent_color #61afef;
+@define-color destructive_bg_color #e05561;
+@define-color destructive_fg_color #f8fafd;
+@define-color destructive_color #e05561;
+@define-color success_bg_color #8cc265;
+@define-color success_fg_color #23272e;
+@define-color success_color #8cc265;
+@define-color warning_bg_color #d19a66;
+@define-color warning_fg_color #23272e;
+@define-color warning_color #d19a66;
+@define-color error_bg_color #c24038;
+@define-color error_fg_color #f8fafd;
+@define-color error_color #c24038;
+
+/* Border colors */
+@define-color borders #3e4452;
+
+/* Sidebar colors */
+@define-color sidebar_bg_color #1e2227;
+@define-color sidebar_fg_color #abb2bf;
+@define-color sidebar_backdrop_color #181a1f;
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+
+/* Secondary sidebar colors */
+@define-color secondary_sidebar_bg_color #1e2227;
+@define-color secondary_sidebar_fg_color #abb2bf;
+@define-color secondary_sidebar_backdrop_color #181a1f;
+@define-color secondary_sidebar_shade_color rgba(0, 0, 0, 0.25);
+
+/* Window styling */
+window {
+    background-color: @window_bg_color;
+    color: @window_fg_color;
+}
+
+/* Headers and titlebars */
+headerbar {
+    background-color: @headerbar_bg_color;
+    color: @headerbar_fg_color;
+    border-bottom: 1px solid @borders;
+    min-height: 42px;
+}
+
+headerbar:backdrop {
+    background-color: @headerbar_backdrop_color;
+}
+
+/* Buttons */
+button {
+    background-color: #404754;
+    color: @window_fg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+    padding: 6px 12px;
+    min-height: 24px;
+}
+
+button:hover {
+    background-color: #4e5666;
+}
+
+button:active,
+button:checked {
+    background-color: #2c313a;
+}
+
+button:disabled {
+    background-color: #30333d;
+    color: #7f848e;
+    opacity: 0.5;
+}
+
+button.suggested-action {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border-color: @accent_bg_color;
+}
+
+button.destructive-action {
+    background-color: @destructive_bg_color;
+    color: @destructive_fg_color;
+    border-color: @destructive_bg_color;
+}
+
+/* Entries (text inputs) */
+entry {
+    background-color: @view_bg_color;
+    color: @view_fg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+    padding: 6px;
+    min-height: 32px;
+}
+
+entry:focus {
+    border-color: @accent_color;
+    outline: 2px solid alpha(@accent_color, 0.3);
+    outline-offset: -1px;
+}
+
+entry:disabled {
+    background-color: #181a1f;
+    color: #7f848e;
+    opacity: 0.5;
+}
+
+/* Scrollbars */
+scrollbar {
+    background: none;
+    border: none;
+}
+
+scrollbar slider {
+    background-color: rgba(78, 86, 102, 0.38);
+    border-radius: 10px;
+    min-width: 10px;
+    min-height: 40px;
+}
+
+scrollbar slider:hover {
+    background-color: rgba(90, 99, 117, 0.50);
+}
+
+scrollbar slider:active {
+    background-color: rgba(116, 125, 145, 0.50);
+}
+
+/* Lists and views */
+list,
+listview,
+.view {
+    background-color: @view_bg_color;
+    color: @view_fg_color;
+    border-radius: 6px;
+}
+
+list row,
+listview row {
+    padding: 8px;
+    border-radius: 6px;
+}
+
+list row:hover,
+listview row:hover {
+    background-color: #2c313a;
+}
+
+list row:selected,
+listview row:selected {
+    background-color: #2c313a;
+    color: #d7dae0;
+}
+
+list row:selected:focus,
+listview row:selected:focus {
+    background-color: #323842;
+}
+
+/* Separators */
+separator {
+    background-color: @borders;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+/* Progress bars */
+progressbar {
+    background-color: @view_bg_color;
+    border-radius: 6px;
+}
+
+progressbar progress {
+    background-color: @accent_color;
+    border-radius: 6px;
+}
+
+progressbar trough {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+}
+
+/* Scales (sliders) - Important for pavucontrol volume controls */
+scale {
+    min-height: 15px;
+}
+
+scale trough {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+    min-height: 6px;
+}
+
+scale slider {
+    background-color: @accent_color;
+    border: 2px solid @window_bg_color;
+    border-radius: 50%;
+    min-width: 20px;
+    min-height: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+scale slider:hover {
+    background-color: #4dc4ff;
+}
+
+scale slider:active {
+    background-color: #528bff;
+}
+
+scale fill {
+    background-color: @accent_color;
+    border-radius: 6px;
+}
+
+scale highlight {
+    background-color: @accent_color;
+    border-radius: 6px;
+}
+
+scale marks indicator {
+    background-color: #7f848e;
+    min-height: 8px;
+    min-width: 1px;
+}
+
+/* Level bars - Volume meters in pavucontrol */
+levelbar trough {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+levelbar block {
+    border-radius: 3px;
+    margin: 1px;
+}
+
+levelbar block.filled {
+    background-color: @success_color;
+}
+
+levelbar block.high {
+    background-color: @warning_color;
+}
+
+levelbar block.full {
+    background-color: @destructive_color;
+}
+
+levelbar block.low {
+    background-color: @accent_color;
+}
+
+levelbar block.empty {
+    background-color: transparent;
+}
+
+/* Checkboxes */
+checkbutton {
+    border-radius: 6px;
+}
+
+checkbutton check {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 4px;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+checkbutton check:checked {
+    background-color: @accent_color;
+    border-color: @accent_color;
+    color: @accent_fg_color;
+}
+
+checkbutton check:hover {
+    border-color: @accent_color;
+}
+
+/* Radio buttons */
+radiobutton radio {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 50%;
+    min-width: 18px;
+    min-height: 18px;
+}
+
+radiobutton radio:checked {
+    background-color: @accent_color;
+    border-color: @accent_color;
+}
+
+radiobutton radio:hover {
+    border-color: @accent_color;
+}
+
+/* Switches */
+switch {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 14px;
+    min-width: 48px;
+    min-height: 28px;
+}
+
+switch:checked {
+    background-color: @accent_color;
+    border-color: @accent_color;
+}
+
+switch slider {
+    background-color: #d7dae0;
+    border-radius: 50%;
+    min-width: 24px;
+    min-height: 24px;
+    margin: 1px;
+}
+
+/* Menus and popovers */
+popover {
+    background-color: @popover_bg_color;
+    color: @popover_fg_color;
+    border: 1px solid @borders;
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+popover > contents {
+    background-color: transparent;
+}
+
+/* Menu items */
+modelbutton {
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+modelbutton:hover {
+    background-color: #2c313a;
+}
+
+modelbutton:disabled {
+    color: #7f848e;
+    opacity: 0.5;
+}
+
+/* Tooltips */
+tooltip {
+    background-color: #181a1f;
+    color: @window_fg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+    padding: 6px 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+tooltip label {
+    padding: 0;
+}
+
+/* Spinbuttons */
+spinbutton {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+}
+
+spinbutton button {
+    border: none;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+spinbutton button:hover {
+    background-color: #323842;
+}
+
+/* Combobox */
+combobox button {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+}
+
+combobox button:hover {
+    background-color: #2c313a;
+}
+
+/* Dropdown */
+dropdown {
+    background-color: @view_bg_color;
+    border: 1px solid @borders;
+    border-radius: 6px;
+}
+
+dropdown button {
+    background-color: transparent;
+}
+
+dropdown button:hover {
+    background-color: #2c313a;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: @sidebar_bg_color;
+    color: @sidebar_fg_color;
+}
+
+.sidebar row {
+    padding: 8px;
+    border-radius: 6px;
+}
+
+.sidebar row:hover {
+    background-color: #2c313a;
+}
+
+.sidebar row:selected {
+    background-color: #323842;
+    color: #d7dae0;
+}
+
+/* Cards */
+.card {
+    background-color: @card_bg_color;
+    color: @card_fg_color;
+    border: 1px solid @borders;
+    border-radius: 8px;
+}
+
+/* Notebook (tabs) */
+notebook {
+    background-color: @window_bg_color;
+}
+
+notebook > header {
+    background-color: @headerbar_bg_color;
+    border: 1px solid @borders;
+}
+
+notebook > header > tabs > tab {
+    background-color: transparent;
+    color: @window_fg_color;
+    border: 1px solid transparent;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin: 2px;
+}
+
+notebook > header > tabs > tab:hover {
+    background-color: #323842;
+}
+
+notebook > header > tabs > tab:checked {
+    background-color: @window_bg_color;
+    border-color: @borders;
+    border-bottom-color: @accent_color;
+}
+
+/* Frames */
+frame {
+    border: 1px solid @borders;
+    border-radius: 6px;
+}
+
+frame > border {
+    border: none;
+}
